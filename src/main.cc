@@ -1245,6 +1245,8 @@ namespace PhaseField
       , m_time_current(0.0)
       , m_time_end(time_end)
       , m_delta_t(0.0)
+      , m_inv_delta_t(0.0)
+      , m_time_ramp(0.0)
       , m_magnitude_list(1, 1.0)
       , m_load_list(1, 1.0)
       , m_need_output(output_step_0)
