@@ -154,6 +154,7 @@
 #include <iostream>
 #include <map>
 #include <optional>
+#include <malloc.h>
 
 #include "../include/Common/BlockDesc.h"
 #include "../include/Common/BlockSparseMatrixWrapper.h"
@@ -9912,6 +9913,14 @@ namespace PhaseField
         write_history_data();
 
         m_time.increment(time_table, factors, intervals);
+
+        // When the objects are deleted, the memory might not be returned to the
+        // OS immediately. Therefore, it might cause out of memory (OOM) kill as
+        // the simulation advances. By calling the following function, all the used
+        // memory will be returned to the OS, which indeed reduces the memory
+        // footprint and avoids the OOM.
+
+        malloc_trim(0);
       } // while(m_time.current() < m_time.end() + m_time.get_delta_t()*1.0e-6)
   }
 } // namespace PhaseField
