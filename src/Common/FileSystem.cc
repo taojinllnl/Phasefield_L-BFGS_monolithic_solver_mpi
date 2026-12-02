@@ -226,5 +226,11 @@ std::string FileSystem::find_next_numeric_subdir(const std::string& path_str)
     if (max_val < 0)
         return "0";                // no digital dir
 
-    return std::to_string(max_val + 1);
+    //return std::to_string(max_val + 1);
+    // Because we want to copy the executable to $Slurm_tmpdir
+    // before the simulation and then copy all the output files
+    // back to /scratch. Therefore, we need to decide the folder
+    // name for storage beforehand. We set the integer to a fixed
+    // number due to this reason.
+    return "0";
 }
